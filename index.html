@@ -1385,5 +1385,180 @@ function current(){return [...rows.querySelectorAll('.retro-memo-row')].map(r=>(
 function show(topic){if(d.open)return;rows.replaceChildren();(saved.rows.length?saved.rows:[{content:''}]).forEach(v=>add(v));feedback.textContent='이 기기의 브라우저에 저장됩니다. 다른 기기와 자동 공유되지 않습니다.';document.getElementById('tfRetroMemoQuestion').textContent=topic||panel.querySelector('[data-edit-text="retro-question"]').textContent;if(topic){add({content:'['+topic+'] '});}d.showModal();rows.querySelector('textarea')?.focus()}
 function save(){saved={rows:current(),at:new Date().toISOString()};try{localStorage.setItem(key,JSON.stringify(saved));persistent=true}catch(e){persistent=false}sync();feedback.textContent=persistent?'저장했습니다.':'브라우저 저장이 제한되어 현재 화면에만 보관됩니다. 메모를 다운로드해 주세요.';if(persistent)d.close()}
 document.querySelectorAll('[data-workshop-memo]').forEach(b=>b.addEventListener('click',()=>show(b.closest('.slide').querySelector('.heading').textContent)));open.addEventListener('click',e=>{e.stopPropagation();show()});panel.addEventListener('click',e=>{if(e.target.closest('[contenteditable=true]'))return;show()});document.getElementById('tfRetroMemoAdd').onclick=()=>add(undefined,true);document.getElementById('tfRetroMemoCancel').onclick=()=>d.close();document.getElementById('tfRetroMemoSave').onclick=save;document.getElementById('tfRetroMemoExport').onclick=()=>{const esc=v=>'"'+(/^[=+@-]/.test(v)?"'"+v:v).replaceAll('"','""')+'"';const csv=[['번호','논의 내용'],...current().map((v,i)=>[String(i+1),v.content])].map(r=>r.map(esc).join(',')).join('\r\n');const blob=new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='2026_TF_최종평가회_논의메모.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};d.addEventListener('close',()=>open.focus());sync()})();
-</script></body>
+</script><style>
+/* SCK spatial presentation: independent layer, original deck remains authoritative. */
+#spatialOverlay[hidden]{display:none!important}
+#spatialOverlay{position:fixed;inset:0;z-index:1800;background:#f7f5f3;color:#292929;display:flex;flex-direction:column;overflow:hidden;isolation:isolate;font-family:inherit}
+#spatialOverlay *{box-sizing:border-box;word-break:keep-all}
+#spatialOverlay .sp-header{display:flex;align-items:center;justify-content:space-between;padding:22px clamp(18px,4vw,64px);gap:16px;border-bottom:1px solid #e8e2de;background:#fff;flex-shrink:0}
+#spatialOverlay .sp-brand{display:flex;align-items:center;gap:13px;min-width:0}
+#spatialOverlay .sp-mark{width:38px;height:38px;border-radius:50%;background:#da291c;color:white;display:grid;place-items:center;font-weight:700;font-size:16px;flex-shrink:0}
+#spatialOverlay .sp-brand small{display:block;letter-spacing:.12em;font-size:10px;color:#8b3830}
+#spatialOverlay .sp-brand strong{display:block;font-size:clamp(15px,2vw,23px);line-height:1.3;margin-top:4px}
+#spatialOverlay button{font:inherit;cursor:pointer}
+#spatialOverlay .sp-close,#spatialOverlay .sp-continue{border:1px solid #d9cfca;background:white;color:#292929;border-radius:8px;padding:10px 16px;font-size:14px;min-height:42px;white-space:nowrap}
+#spatialOverlay .sp-continue{background:#da291c;color:white;border-color:#da291c}
+#spatialOverlay button:focus-visible,#spatialOpen:focus-visible,#spatialToggle:focus-visible{outline:3px solid #b71f15;outline-offset:3px}
+#spatialOverlay .sp-stage{position:relative;flex:1;min-height:0;overflow:hidden;background:radial-gradient(circle at 50% 50%,#fff 0%,#f6f3f1 70%);background-image:radial-gradient(#d9d1cb 1px,transparent 1px),radial-gradient(circle at 50% 50%,#fff 0%,#f6f3f1 75%);background-size:24px 24px,100% 100%}
+#spatialOverlay .sp-world{position:absolute;left:0;top:0;width:1200px;height:720px;transform-origin:0 0;will-change:transform}
+#spatialOverlay .sp-route{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#spatialOverlay .sp-node{position:absolute;width:230px;height:122px;transform:translate(-50%,-50%);display:flex;flex-direction:column;justify-content:center;text-align:left;gap:8px;padding:15px 19px;border:1px solid #e0d8d3;border-radius:14px;background:#fff;color:#292929;box-shadow:0 9px 24px #49251b0b;transition:box-shadow .2s,border-color .2s,background .2s}
+#spatialOverlay .sp-node:hover{border-color:#da291c;box-shadow:0 12px 28px #a22b171a}
+#spatialOverlay .sp-node[aria-current=true]{border:2px solid #da291c;background:#fff5f4}
+#spatialOverlay .sp-node .sp-n{font-size:11px;font-weight:700;letter-spacing:.12em;color:#da291c}
+#spatialOverlay .sp-node strong{font-size:21px;line-height:1.2;font-weight:700}
+#spatialOverlay .sp-node small{font-size:13px;color:#665e5a;line-height:1.3}
+#spatialOverlay .sp-core{position:absolute;left:600px;top:360px;transform:translate(-50%,-50%);width:218px;height:218px;border:0;border-radius:50%;background:#da291c;color:#fff;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;gap:10px;box-shadow:0 0 0 14px #da291c12,0 0 0 28px #da291c08}
+#spatialOverlay .sp-core small{font-size:11px;letter-spacing:.15em;opacity:.9}
+#spatialOverlay .sp-core strong{font-size:28px;line-height:1.15}
+#spatialOverlay .sp-core span{font-size:15px}
+#spatialOverlay .sp-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;background:white;border-top:1px solid #e8e2de;padding:14px clamp(18px,4vw,64px);flex-shrink:0}
+#spatialOverlay .sp-footer p{margin:0;color:#665e5a;font-size:13px;line-height:1.5}
+#spatialOverlay .sp-mobile{display:none}
+#spatialOverlay.sp-flight{pointer-events:none}
+#spatialOverlay.sp-flight .sp-header,#spatialOverlay.sp-flight .sp-footer{visibility:hidden}
+#spatialOpen{border-color:#da291c!important;color:#da291c!important;font-weight:700}
+#spatialOpen[aria-expanded=true]{background:#fff5f4}
+#spatialToggle{margin-top:8px}
+@media(max-width:650px){
+#spatialOverlay .sp-header{padding:14px 16px;gap:8px}
+#spatialOverlay .sp-mark{width:30px;height:30px;font-size:13px}
+#spatialOverlay .sp-brand small{font-size:9px}
+#spatialOverlay .sp-brand strong{font-size:15px}
+#spatialOverlay .sp-stage{overflow:auto;background:#f7f5f3}
+#spatialOverlay .sp-world{display:none}
+#spatialOverlay .sp-mobile{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:14px}
+#spatialOverlay .sp-mobile .sp-node{position:static;transform:none;width:auto;height:auto;min-height:104px;padding:12px;gap:6px}
+#spatialOverlay .sp-mobile .sp-node strong{font-size:16px}
+#spatialOverlay .sp-mobile .sp-node small{font-size:11px}
+#spatialOverlay .sp-footer{padding:10px 14px}
+#spatialOverlay .sp-footer p{font-size:11px}
+#spatialOverlay .sp-close,#spatialOverlay .sp-continue{font-size:12px;padding:8px 10px}
+}
+@media(prefers-reduced-motion:reduce){#spatialOverlay *,#spatialOverlay{transition:none!important;animation:none!important}}
+@media print{#spatialOverlay,#spatialOpen,#spatialToggle{display:none!important}}
+</style><script>(function installSpatial(){
+  'use strict';
+  const deck=document.querySelector('#deck'), toolbar=document.querySelector('.toolright'), settings=document.querySelector('#saveDeckSettings');
+  if(!deck||!toolbar||!settings||typeof show!=='function'||!slides.length)return;
+  const topics=[
+    ['01','TF 소개 및 추진 배경','구성원 · 목표 · 추진 경과',230,170],
+    ['02','챗봇 설계 전략','매뉴얼 · 전산 기준 · 역할',600,110],
+    ['03','테스트 및 품질 개선','1·2·3차 검증 및 종합 성과',970,170],
+    ['04','영역별 개발 성과 및 시연','아보전 · 가정위탁 · 산출물',1045,410],
+    ['05','향후 운영 계획','교육 · 유지보수',825,610],
+    ['06','TF 활동 회고','경험 · 변화 · 성장',375,610],
+    ['07','최종평가 및 종합토론','도입 · 관리 · 2027 방향',155,410]
+  ].map(t=>({n:t[0],title:t[1],desc:t[2],x:t[3],y:t[4],start:slides.findIndex(s=>s.id==='agenda-part-'+t[0])}));
+  if(topics.some(t=>t.start<0))return;
+  const group=i=>{let k=-1;topics.forEach((t,j)=>{if(i>=t.start)k=j});return k};
+  const key='sck-2027-spatial-v1';
+  let enabled=true;try{enabled=localStorage.getItem(key)!=='classic'}catch(e){}
+  let overlayMode='',serial=0,flight=[],deckMotion=null,returnFocus=null;
+  const small=matchMedia('(max-width:650px)'), reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  const openButton=document.createElement('button');openButton.id='spatialOpen';openButton.type='button';openButton.textContent='공간 지도';openButton.setAttribute('aria-expanded','false');openButton.setAttribute('aria-controls','spatialOverlay');toolbar.prepend(openButton);
+  const toggle=document.createElement('button');toggle.id='spatialToggle';toggle.type='button';settings.insertBefore(toggle,settings.querySelector('form'));
+  const overlay=document.createElement('section');overlay.id='spatialOverlay';overlay.hidden=true;overlay.setAttribute('role','dialog');overlay.setAttribute('aria-label','공간형 발표 지도');overlay.innerHTML='<header class="sp-header"><div class="sp-brand"><span class="sp-mark" aria-hidden="true">AI</span><div><small>SCK AI CHATBOT TF / 2026</small><strong>발표 공간 지도</strong></div></div><button class="sp-close" type="button">닫기 ×</button></header><div class="sp-stage"><div class="sp-world"><svg class="sp-route" viewBox="0 0 1200 720" aria-hidden="true"><circle cx="600" cy="360" r="285" fill="none" stroke="#d9d0ca" stroke-width="1" stroke-dasharray="3 8"/><circle cx="600" cy="360" r="175" fill="none" stroke="#e5d9d4" stroke-width="1"/><path d="M230 170 L600 110 L970 170 L1045 410 L825 610 L375 610 L155 410" fill="none" stroke="#d3beb6" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 8"/><g class="sp-spokes" stroke="#d8b9b2" stroke-width="1.6" fill="none"/></svg><button type="button" class="sp-core"><small>SCK AI CHATBOT TF</small><strong>최종평가회</strong><span>현재 장표로 복귀</span></button></div><div class="sp-mobile"></div></div><footer class="sp-footer"><p>7개 주제 · '+slides.length+'개 장표<br>주제를 선택해 확대 이동 · Esc로 돌아가기</p><button class="sp-continue" type="button">순서대로 계속 →</button></footer>';
+  document.body.append(overlay);
+  const stage=overlay.querySelector('.sp-stage'),world=overlay.querySelector('.sp-world'),mobile=overlay.querySelector('.sp-mobile'),spokes=overlay.querySelector('.sp-spokes'),close=overlay.querySelector('.sp-close'),cont=overlay.querySelector('.sp-continue');
+  const buttons=[];
+  topics.forEach((t,j)=>{
+    const line=document.createElementNS('http://www.w3.org/2000/svg','path');line.setAttribute('d','M600 360 L'+t.x+' '+t.y);spokes.append(line);
+    for(const root of [world,mobile]){
+      const b=document.createElement('button');b.type='button';b.className='sp-node';b.dataset.group=j;
+      if(root===world){b.style.left=t.x+'px';b.style.top=t.y+'px'}
+      const n=document.createElement('span');n.className='sp-n';n.textContent='SESSION '+t.n;
+      const title=document.createElement('strong');title.textContent=t.title;
+      const desc=document.createElement('small');desc.textContent=t.desc;
+      b.append(n,title,desc);root.append(b);buttons.push(b);
+      b.addEventListener('click',()=>show(t.start,0));
+    }
+  });
+  const camera=(point=null,zoom=1)=>{
+    const w=stage.clientWidth,h=stage.clientHeight;
+    const fit=Math.max(.01,Math.min(w/1200,h/720)*.96),scale=fit*zoom;
+    const p=point||{x:600,y:360};
+    return 'translate('+(w/2-p.x*scale)+'px,'+(h/2-p.y*scale)+'px) scale('+scale+')';
+  };
+  function mark(){
+    const g=group(index);
+    buttons.forEach(b=>b.setAttribute('aria-current',String(+b.dataset.group===g)));
+    cont.textContent=index<topics[0].start?'첫 번째 주제로 이동 →':'현재 장표로 돌아가기 →';
+  }
+  function controls(){
+    toggle.textContent='발표 방식 · '+(enabled?'공간형':'기본형');
+    toggle.setAttribute('aria-pressed',String(enabled));
+    openButton.hidden=!enabled;
+  }
+  function cancel(){
+    serial++;
+    flight.forEach(a=>a.cancel());flight=[];
+    if(deckMotion){deckMotion.cancel();deckMotion=null}
+  }
+  function conceal(focus=false){
+    overlay.hidden=true;overlayMode='';overlay.classList.remove('sp-flight');overlay.removeAttribute('aria-modal');overlay.removeAttribute('aria-hidden');openButton.setAttribute('aria-expanded','false');
+    if(focus&&returnFocus?.isConnected&&!returnFocus.hidden)returnFocus.focus({preventScroll:true});
+    returnFocus=null;
+  }
+  function overview(){
+    if(!enabled)return;
+    cancel();returnFocus=document.activeElement;overlayMode='manual';overlay.hidden=false;overlay.classList.remove('sp-flight');overlay.removeAttribute('aria-hidden');overlay.setAttribute('aria-modal','true');openButton.setAttribute('aria-expanded','true');mark();world.style.transform=camera();
+    close.focus({preventScroll:true});
+  }
+  function dismiss(){cancel();conceal(true)}
+  function overviewOrClose(){if(overlayMode==='manual')dismiss();else overview()}
+  openButton.onclick=overviewOrClose;
+  close.onclick=dismiss;overlay.querySelector('.sp-core').onclick=dismiss;
+  cont.onclick=()=>{if(index<topics[0].start)show(topics[0].start,0);else dismiss()};
+  toggle.onclick=()=>{enabled=!enabled;try{localStorage.setItem(key,enabled?'spatial':'classic')}catch(e){}cancel();conceal();controls();settings.close()};
+  controls();
+  window.addEventListener('resize',()=>{if(overlayMode==='manual')world.style.transform=camera()});
+  reduce.addEventListener('change',()=>{if(reduce.matches&&overlayMode==='flight'){cancel();conceal()}});
+  small.addEventListener('change',()=>{if(overlayMode==='flight'){cancel();conceal()}else if(overlayMode==='manual')world.style.transform=camera()});
+  document.addEventListener('keydown',e=>{
+    if(overlayMode!=='manual')return;
+    if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();dismiss();return}
+    if(e.key==='Tab'){
+      const focusable=[...overlay.querySelectorAll('button')].filter(b=>b.getClientRects().length);
+      const first=focusable[0],last=focusable[focusable.length-1];
+      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+      return;
+    }
+    if(['ArrowLeft','ArrowRight',' '].includes(e.key)&&!e.target.closest('button')){e.preventDefault();e.stopImmediatePropagation()}
+  },true);
+  const original=show;
+  show=function(destination,destinationStep,options={}){
+    if(!slides[destination])return;
+    const prior=index,manual=overlayMode==='manual',fromGroup=group(prior),toGroup=group(destination);
+    if(destination===prior){if(manual)dismiss();return original(destination,destinationStep,options)}
+    cancel();
+    const animated=enabled&&options.animateChange!==false&&!reduce.matches&&!document.body.classList.contains('reading')&&slides[destination].dataset.transition!=='none';
+    const useFlight=animated&&!small.matches&&toGroup>=0&&(manual||fromGroup!==toGroup)&&typeof world.animate==='function';
+    if(useFlight){
+      if(!manual)conceal();
+      overlayMode='flight';overlay.hidden=false;overlay.classList.add('sp-flight');overlay.removeAttribute('aria-modal');overlay.setAttribute('aria-hidden','true');openButton.setAttribute('aria-expanded','false');
+      if(manual)openButton.focus({preventScroll:true});
+      const old=fromGroup>=0?topics[fromGroup]:null,target=topics[toGroup];
+      const start=manual?camera():camera(old,old?2.5:1),wide=camera(),end=camera(target,3.6);
+      world.style.transform=end;
+      original(destination,destinationStep,{...options,animateChange:false});mark();
+      const id=serial,duration=manual?850:1150;
+      const frames=manual?[{transform:wide},{transform:end}]:[{transform:start,offset:0},{transform:wide,offset:.38},{transform:wide,offset:.50},{transform:end,offset:1}];
+      const a=world.animate(frames,{duration,easing:'cubic-bezier(.65,0,.28,1)',fill:'both'});
+      const b=overlay.animate([{opacity:manual?1:0,offset:0},{opacity:1,offset:.16},{opacity:1,offset:.80},{opacity:0,offset:1}],{duration,fill:'both'});
+      flight=[a,b];
+      b.finished.then(()=>{if(id!==serial)return;conceal();a.cancel();b.cancel();flight=[];if(typeof playMotionExtras==='function')playMotionExtras(slides[index],prior,true)}).catch(()=>{});
+      return;
+    }
+    if(overlayMode)conceal();
+    original(destination,destinationStep,options);
+    if(manual)openButton.focus({preventScroll:true});
+    if(enabled&&slides[destination].id==='agenda-overview'&&options.animateChange!==false){overview();return}
+    if(animated&&typeof deck.animate==='function'){
+      const dir=destination>prior?1:-1;
+      deckMotion=deck.animate([{transform:'translateX('+(dir*8)+'%) scale(.86)',opacity:.65},{transform:'translateX('+(-dir*0.6)+'%) scale(1.008)',opacity:1,offset:.76},{transform:'none',opacity:1}],{duration:620,easing:'cubic-bezier(.2,.75,.2,1)'});
+    }
+  };
+})();</script></body>
 </html>

@@ -224,7 +224,85 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 @media print{.hub-controls{display:none!important}.hub-window{box-shadow:none}.hub-panel.entering,.hub-record-block.hub-visible{animation:none!important}.hub-record-block.hub-hidden{opacity:1;visibility:visible}.hub-chat-scroll{overflow:hidden}}
 </style><style id="hub-demo-review-style">
 .hub-plan-table{border-collapse:collapse;width:100%;margin:.45cqw 0;font-size:1.02cqw}.hub-plan-table :is(td,th){border:1px solid #dedbd8;padding:.3cqw .4cqw;text-align:center}.hub-plan-table th{background:#f1efed}.hub-record-block strong{font-weight:700}.hub-review-message{margin:.5cqw 0 1cqw}
-</style></head>
+</style><style id="review-cinematic-motion">
+/* Motion V3: one focal event per slide; no endless decorative animation. */
+:root{--motion-ease:cubic-bezier(.18,.72,.22,1);--motion-fast:360ms;--motion-main:680ms}
+@media screen{
+ .slide.active,.slide.active.back{animation:none}
+ .slide:not(.demo-slide){isolation:isolate}
+ .slide-title,.cover h1{text-wrap:balance;word-break:keep-all;overflow-wrap:normal}
+ .slide-subtitle,.panel p{text-wrap:pretty}
+ .slide:not(.demo-slide):not(.dark):not(.red):not(.cover){background-image:radial-gradient(ellipse at 100% 0%,#c9163006,transparent 43%)}
+ .slide:not(.demo-slide):not(.dark):not(.red):not(.cover):after{content:"";position:absolute;z-index:-1;pointer-events:none;right:-13cqi;top:-22cqi;width:36cqi;height:36cqi;border:1px solid #c9163012;border-radius:50%;box-shadow:0 0 0 5cqi #c9163003,0 0 0 10cqi #c9163003}
+ .slide.dark{background-image:radial-gradient(ellipse at 100% 4%,#c916301d,transparent 60%)}
+ #track-a,#closing{background-image:radial-gradient(ellipse at 92% 20%,#ffb0bc24,transparent 58%)}
+ #track-f{background-image:radial-gradient(ellipse at 92% 20%,#c916303b,transparent 65%)}
+ .slide-kicker:before{transform-origin:left center}
+ .cover-core{animation:none}
+ .cover-orbit:before,.cover-orbit:after{transform-origin:center}
+ #test-volume .slide-body>.timeline{margin-top:1.5cqi!important}
+ #test-volume .slide-body>div:first-child>div:first-child>.big-number{font-size:clamp(44px,8.5cqi,150px);line-height:.92}
+ #test-volume .slide-body>div:first-child>div:first-child>.big-number small{font-size:1.5cqi;margin-left:.45cqi}
+ #track-a .slide-body,#track-f .slide-body{position:relative}
+ #track-a .slide-body>div:last-child,#track-f .slide-body>div:last-child{font-size:20cqi!important;line-height:.85!important;transform-origin:center}
+ #closing .slide-title{max-width:96%;line-height:1.12}
+ .stage.motion-chapter:after{content:"";position:absolute;inset:0;z-index:15;pointer-events:none;background:linear-gradient(90deg,transparent 0%,#c9163010 18%,#c9163088 37%,#c91630 49%,#c91630 51%,transparent 52%);width:150%;transform:translateX(-120%);animation:reviewChapterSweep 620ms var(--motion-ease) both}
+ .slide.motion-run:not(.demo-slide)>.slide-kicker{animation:reviewRise 440ms var(--motion-ease) both}
+ .slide.motion-run:not(.demo-slide)>.slide-kicker:before{animation:reviewLine 520ms var(--motion-ease) both}
+ .slide.motion-run:not(.demo-slide)>.slide-title{animation:reviewTitle 680ms var(--motion-ease) 65ms both}
+ .slide.motion-run:not(.demo-slide)>.slide-subtitle{animation:reviewRise 510ms var(--motion-ease) 180ms both}
+ .slide.motion-run:not(.demo-slide)>.slide-body{animation:reviewBody 620ms var(--motion-ease) 190ms both}
+ .slide.motion-run:not(.demo-slide) .slide-body>:is(.grid2,.grid3,.grid4,.timeline,.flow-row)>:is(.panel,.timeline-item,.flow-card){animation:reviewCard 570ms var(--motion-ease) both;animation-delay:calc(230ms + var(--motion-i,0)*78ms)}
+ .slide.motion-run:not(.demo-slide) .slide-body>.quote{animation:reviewRise 520ms var(--motion-ease) 480ms both}
+ .slide.motion-run:not(.demo-slide) .slide-foot{animation:reviewFade 400ms ease 280ms both}
+ .slide.motion-run:not(.demo-slide) .barfill{animation:reviewBar 950ms var(--motion-ease) 260ms both}
+ .slide.motion-run#cover .cover-overline{animation:reviewRise 550ms var(--motion-ease) both}
+ .slide.motion-run#cover h1{animation:reviewHero 850ms var(--motion-ease) 90ms both}
+ .slide.motion-run#cover h1 em{animation:reviewHero 750ms var(--motion-ease) 240ms both}
+ .slide.motion-run#cover .cover-desc{animation:reviewRise 620ms var(--motion-ease) 330ms both}
+ .slide.motion-run#cover .cover-meta{animation:reviewRise 600ms var(--motion-ease) 440ms both}
+ .slide.motion-run#cover .cover-orbit{animation:reviewOrbit 900ms var(--motion-ease) 80ms both}
+ .slide.motion-run#cover .cover-core{animation:reviewCore 920ms var(--motion-ease) 200ms both}
+ .slide.motion-run#cover .cover-node{animation:reviewNode 630ms var(--motion-ease) both;animation-delay:calc(220ms + var(--motion-i,0)*90ms)}
+ .slide.motion-run#workflow .flow-card:not(:last-child):after{transform-origin:left;animation:reviewLine 480ms var(--motion-ease) both;animation-delay:calc(320ms + var(--motion-i,0)*78ms)}
+ .slide.motion-run#test-volume .big-number{animation:reviewMetric 760ms var(--motion-ease) 150ms both}
+ .slide.motion-run#track-a .slide-body>div:last-child,.slide.motion-run#track-f .slide-body>div:last-child{animation:reviewTrack 950ms var(--motion-ease) 70ms both}
+ .slide.motion-run#track-a .slide-body>div:first-child,.slide.motion-run#track-f .slide-body>div:first-child{animation:reviewTitle 720ms var(--motion-ease) 130ms both}
+ .slide.motion-run#closing .slide-kicker{animation:reviewRise 550ms var(--motion-ease) both}
+ .slide.motion-run#closing .slide-title{animation:reviewHero 920ms var(--motion-ease) 120ms both}
+ .slide.motion-run#closing .slide-subtitle{animation:reviewRise 620ms var(--motion-ease) 340ms both}
+ .slide.motion-run#closing .slide-title+ p+div{animation:reviewRise 550ms var(--motion-ease) 510ms both}
+ /* The embedded chatbot simulator keeps its own stage and timing. */
+ .slide.motion-run.demo-slide>.slide-title{animation:reviewRise 420ms var(--motion-ease) both}
+ .slide.motion-run.demo-slide>.slide-subtitle{animation:reviewFade 420ms ease 100ms both}
+}
+@keyframes reviewChapterSweep{0%{transform:translateX(-120%);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateX(100%);opacity:0}}
+@keyframes reviewRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes reviewTitle{from{opacity:0;transform:translateY(18px);clip-path:inset(0 0 70% 0)}to{opacity:1;transform:none;clip-path:inset(0 0 0 0)}}
+@keyframes reviewBody{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+@keyframes reviewCard{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes reviewFade{from{opacity:0}to{opacity:1}}
+@keyframes reviewLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes reviewBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes reviewHero{from{opacity:0;transform:translateY(28px);clip-path:inset(0 0 88% 0)}to{opacity:1;transform:none;clip-path:inset(0 0 0 0)}}
+@keyframes reviewOrbit{from{opacity:0;transform:rotate(-26deg) scale(.93)}to{opacity:1;transform:rotate(-15deg) scale(1)}}
+@keyframes reviewCore{from{opacity:0;transform:rotate(15deg) scale(.8);box-shadow:0 0 0 24px #c9163010}to{opacity:1;transform:rotate(15deg) scale(1);box-shadow:0 22px 65px #c9163030}}
+@keyframes reviewNode{from{opacity:0;transform:rotate(15deg) translateY(20px)}to{opacity:1;transform:rotate(15deg) translateY(0)}}
+@keyframes reviewMetric{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes reviewTrack{from{opacity:0;transform:translateX(45px) scale(1.08)}to{opacity:1;transform:none}}
+@media(max-width:760px){
+ #test-volume .slide-body>div:first-child>div:first-child>.big-number{font-size:clamp(44px,12vw,75px)}
+ #test-volume .slide-body>div:first-child>div:first-child>.big-number small{font-size:11px}
+ #track-a .slide-body>div:last-child,#track-f .slide-body>div:last-child{font-size:16cqi!important}
+ .slide:not(.demo-slide):after{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .stage.motion-chapter:after{display:none}
+ .slide.motion-run,.slide.motion-run *,.slide.motion-run *:before{animation:none!important;transition:none!important}
+}
+@media print{.stage.motion-chapter:after{display:none!important}.slide.motion-run *{animation:none!important;opacity:1!important;transform:none!important;clip-path:none!important}}
+</style>
+</head>
 <body>
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
  <form class="gate-card" id="gateForm">
@@ -832,6 +910,65 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
  document.addEventListener('visibilitychange',()=>{if(document.hidden)machines.forEach(m=>m.stop());});reduce.addEventListener('change',()=>machines.forEach(m=>m.stop()));window.addEventListener('beforeprint',()=>machines.forEach(m=>m.stop()));
 })();
 
+</script>
+<script id="review-cinematic-controller">
+(()=>{
+ const stage=document.getElementById('stage'),gate=document.getElementById('gate');
+ if(!stage||!gate)return;
+ const slides=Array.from(stage.querySelectorAll(':scope > .slide'));
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ let current=null,chapter=null,epoch=0,metricNodes=[];
+ const restore=()=>{for(const m of metricNodes)m.node.nodeValue=m.original;metricNodes=[]};
+ function countMetrics(slide,token){
+   if(slide.id!=='test-volume'||reduce.matches)return;
+   for(const el of slide.querySelectorAll('.big-number')){
+     const node=Array.from(el.childNodes).find(n=>n.nodeType===3&&/^\s*[\d,]+\s*$/.test(n.nodeValue));
+     if(!node)continue;
+     const original=node.nodeValue,value=Number(original.trim().replace(/,/g,''));
+     if(!Number.isFinite(value))continue;
+     metricNodes.push({node,original});
+   }
+   if(!metricNodes.length)return;
+   const metrics=metricNodes.slice(),begin=performance.now(),duration=1100;
+   function tick(now){
+     if(token!==epoch)return;
+     if(reduce.matches){restore();return;}
+     const p=Math.min(1,Math.max(0,(now-begin)/duration)),eased=1-Math.pow(1-p,3);
+     for(const m of metrics){
+       const v=Number(m.original.trim().replace(/,/g,''));
+       m.node.nodeValue=p===1?m.original:Math.round(v*eased).toLocaleString('ko-KR');
+     }
+     if(p<1)requestAnimationFrame(tick);else restore();
+   }
+   requestAnimationFrame(tick);
+ }
+ for(const slide of slides){
+   slide.querySelectorAll('.slide-body>:is(.grid2,.grid3,.grid4,.timeline,.flow-row)').forEach(group=>Array.from(group.children).forEach((el,i)=>el.style.setProperty('--motion-i',String(Math.min(i,5)))));
+   slide.querySelectorAll('.cover-node').forEach((el,i)=>el.style.setProperty('--motion-i',String(i)));
+ }
+ function sync(){
+   if(!gate.hidden)return;
+   const next=slides.find(s=>s.classList.contains('active')&&!s.hidden);
+   if(!next||next===current)return;
+   epoch++;restore();
+   if(current)current.classList.remove('motion-run');
+   stage.classList.remove('motion-chapter');
+   const newChapter=next.dataset.chapter||'';
+   const dramatic=chapter!==null&&chapter!==newChapter&&!next.classList.contains('demo-slide');
+   current=next;chapter=newChapter;
+   if(reduce.matches)return;
+   // Restart only on slide entry, never while the viewer is reading.
+   void next.offsetWidth;
+   next.classList.add('motion-run');
+   if(dramatic){void stage.offsetWidth;stage.classList.add('motion-chapter')}
+   countMetrics(next,epoch);
+ }
+ const observer=new MutationObserver(sync);
+ for(const slide of slides)observer.observe(slide,{attributes:true,attributeFilter:['class','hidden']});
+ observer.observe(gate,{attributes:true,attributeFilter:['hidden']});
+ window.addEventListener('beforeprint',()=>{epoch++;restore()});
+ sync();
+})();
 </script>
 </body>
 </html>
